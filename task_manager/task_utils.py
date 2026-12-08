@@ -1,4 +1,4 @@
-from .validation import (
+from task_manager.validation import (
     validate_task_title,
     validate_task_description,
     validate_due_date
@@ -8,70 +8,42 @@ tasks = []
 
 
 def add_task(title, description, due_date):
-    if not validate_task_title(title):
-        print("Invalid task title.")
+    try:
+        validate_task_title(title)
+        validate_task_description(description)
+        validate_due_date(due_date)
+    except ValueError as error:
+        print(error)
         return
 
-    if not validate_task_description(description):
-        print("Invalid task description.")
-        return
-
-    if not validate_due_date(due_date):
-        print("Invalid due date.")
-        return
-
-    task = {
+    tasks.append({
         "title": title,
         "description": description,
         "due_date": due_date,
         "completed": False
-    }
-
-    tasks.append(task)
-
+    })
     print("Task added successfully!")
 
 
 def mark_task_as_complete(index, tasks=tasks):
-    if index < 0 or index >= len(tasks):
+    if 1 <= index <= len(tasks):
+        tasks[index - 1]["completed"] = True
+        print("Task marked as complete!")
+    else:
         print("Invalid task index.")
-        return
-
-    tasks[index]["completed"] = True
-
-    print("Task marked as complete!")
 
 
 def view_pending_tasks(tasks=tasks):
-    pending_tasks = []
-
-    for task in tasks:
-        if not task["completed"]:
-            pending_tasks.append(task)
-
-    if not pending_tasks:
+    pending = [task for task in tasks if not task["completed"]]
+    if len(pending) == 0:
         print("No pending tasks.")
         return
-
-    for task in pending_tasks:
-        print(f"Title: {task['title']}")
-        print(f"Description: {task['description']}")
-        print(f"Due Date: {task['due_date']}")
-        print("--------------------")
+    for number, task in enumerate(pending, start=1):
+        print(f"{number}. {task['title']} - {task['description']} (Due: {task['due_date']})")
 
 
 def calculate_progress(tasks=tasks):
-    total_tasks = len(tasks)
-
-    if total_tasks == 0:
+    if len(tasks) == 0:
         return 0
-
-    completed_tasks = 0
-
-    for task in tasks:
-        if task["completed"]:
-            completed_tasks += 1
-
-    progress = (completed_tasks / total_tasks) * 100
-
-    return progress
+    completed = len([task for task in tasks if task["completed"]])
+    return completed / len(tasks) * 100
