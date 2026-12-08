@@ -1,10 +1,10 @@
-# Import functions from task_utils
-from task_utils import (
+from task_manager.task_utils import (
     add_task,
-    calculate_progress,
     mark_task_as_complete,
     view_pending_tasks,
+    calculate_progress
 )
+
 
 def main():
     while True:
@@ -14,6 +14,7 @@ def main():
         print("3. View Pending Tasks")
         print("4. View Progress")
         print("5. Exit")
+
         choice = input("Enter your choice (1-5): ")
 
         if choice == "1":
@@ -47,4 +48,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
